@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Anki</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell overview">
+    <header>
+      <button id="home" class="brand" type="button" aria-label="Deck overview"><span class="mark">✳</span> local anki</button>
+      <div class="toolbar">
+        <button id="account" class="quiet" type="button">Account</button>
+        <button id="sync" class="sync" type="button">Sync</button>
+        <select id="deck" aria-label="Deck"></select>
+        <div class="segment" aria-label="Study mode">
+          <button type="button" class="selected" data-mode="review">Review</button>
+          <button type="button" data-mode="learn">Learning</button>
+        </div>
+      </div>
+    </header>
+    <section id="deck-overview" class="deck-overview" aria-labelledby="overview-title">
+      <div class="deck-heading">
+        <h1 id="overview-title">Decks</h1>
+        <div class="deck-counts deck-count-legend" aria-hidden="true">
+          <span class="count-new">New</span><span class="count-learn">Learn</span><span class="count-due">Due</span>
+        </div>
+      </div>
+      <div id="deck-tree"></div>
+    </section>
+    <div class="stats">
+      <span><i class="dot blue"></i><b id="new">0</b> new</span>
+      <span><i class="dot amber"></i><b id="learn">0</b> learning</span>
+      <span><i class="dot green"></i><b id="review">0</b> review</span>
+      <div id="learning-filter" class="learning-filter" hidden>
+        <button id="hard-filter" type="button" aria-pressed="false">Hard cards only</button>
+        <button id="reset-marks" class="quiet reset-marks" type="button" disabled>Reset learning marks</button>
+      </div>
+      <div class="card-tools">
+        <button id="undo" class="quiet undo" type="button" disabled title="Nothing to undo">↶ Undo <small>Z</small></button>
+        <button id="card-menu" class="card-menu" type="button" aria-label="Card options" title="Card options" disabled>⋮</button>
+      </div>
+    </div>
+    <section id="study" class="study" aria-live="polite">
+      <div class="frame"><iframe id="card" title="Card content" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div>
+    </section>
+    <div class="controls">
+      <button id="back" class="quiet" type="button">← Previous</button>
+      <div id="actions"><button id="reveal" class="primary" type="button">Show answer <span>Space</span></button></div>
+      <button id="next" class="quiet" type="button">Next →</button>
+    </div>
+    <p id="message" role="status"></p>
+  </main>
+  <dialog id="login-dialog">
+    <form id="login-form">
+      <h2>AnkiWeb account</h2>
+      <label>Email <input id="email" name="username" type="email" autocomplete="username" required></label>
+      <label>Password <input id="password" name="password" type="password" autocomplete="current-password" required></label>
+      <p id="login-error" role="alert"></p>
+      <div class="dialog-actions"><button id="cancel-login" class="quiet" type="button">Cancel</button><button id="submit-login" class="primary" type="submit">Sign in</button></div>
+    </form>
+  </dialog>
+  <dialog id="card-dialog" aria-labelledby="card-dialog-title">
+    <h2 id="card-dialog-title">Note options</h2>
+    <p>These actions affect the current note and all its cards in Anki.</p>
+    <div id="note-options" class="note-options">
+      <button type="button" data-note-action="bury">Bury note <small>Hide its cards until tomorrow</small></button>
+      <button type="button" data-note-action="suspend">Suspend note <small>Hide its cards until you unsuspend them</small></button>
+      <button type="button" class="danger" id="delete-note">Delete note <small>Delete the note and all its cards</small></button>
+    </div>
+    <div id="delete-confirmation" hidden>
+      <p class="danger-text">Delete this note and all its cards? You can undo this until you sync or close the server.</p>
+      <div class="dialog-actions">
+        <button id="cancel-delete" class="quiet" type="button">Back</button>
+        <button id="confirm-delete" class="danger-button" type="button">Delete note</button>
+      </div>
+    </div>
+  </dialog>
+  <script src="./app.js"></script>
+</body>
+</html>

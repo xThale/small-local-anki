@@ -1,0 +1,1 @@
+git+https://github.com/Sciguymjm/ankiweb-cli.git@a26e5299fb5726c1269a869958ef107d79d845f7

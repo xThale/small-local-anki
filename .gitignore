@@ -1,0 +1,28 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local Anki data, credentials, and backups
+collection/
+collection.media/
+backups/
+*.anki2
+*.anki21
+*.anki2-*
+*.anki21-*
+*.apkg
+*.colpkg
+config.toml
+.env
+.env.*
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
